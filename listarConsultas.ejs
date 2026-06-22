@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Consultas Agendadas</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f2f5f9;
+    padding:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#3498db;
+    color:white;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:8px;
+    display:inline-block;
+    margin-bottom:20px;
+}
+
+.btn:hover{
+    background:#2980b9;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#3498db;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f8f8f8;
+}
+
+.semDados{
+    padding:20px;
+    color:#777;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Consultas Agendadas</h1>
+
+<a href="/consultas/novo" class="btn">
++ Nova Consulta
+</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Paciente</th>
+<th>Médico</th>
+<th>Data</th>
+<th>Hora</th>
+</tr>
+
+<% if(consultas.length > 0){ %>
+
+    <% consultas.forEach(consulta => { %>
+
+        <tr>
+            <td><%= consulta.id %></td>
+            <td><%= consulta.nomePaciente %></td>
+            <td><%= consulta.nomeMedico %></td>
+            <td><%= consulta.dataConsulta %></td>
+            <td><%= consulta.horaConsulta %></td>
+        </tr>
+
+    <% }) %>
+
+<% } else { %>
+
+<tr>
+<td colspan="5" class="semDados">
+Nenhuma consulta cadastrada.
+</td>
+</tr>
+
+<% } %>
+
+</table>
+
+</div>
+
+</body>
+</html>

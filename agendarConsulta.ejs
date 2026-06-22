@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Agendar Consulta</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f2f5f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    width:400px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+    margin-bottom:25px;
+}
+
+label{
+    font-weight:bold;
+    color:#555;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:18px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#3498db;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.link{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#3498db;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Agendar Consulta</h1>
+
+<form action="/consultas/salvar" method="POST">
+
+<label>Nome do Paciente</label>
+<input type="text" name="nomePaciente" required>
+
+<label>Nome do Médico</label>
+<input type="text" name="nomeMedico" required>
+
+<label>Data da Consulta</label>
+<input type="date" name="dataConsulta" required>
+
+<label>Hora da Consulta</label>
+<input type="time" name="horaConsulta" required>
+
+<button type="submit">
+Agendar Consulta
+</button>
+
+</form>
+
+<a class="link" href="/consultas">
+Ver Consultas Agendadas
+</a>
+
+</div>
+
+</body>
+</html>
